@@ -7,6 +7,12 @@ spring:
   profiles:
     include: core
   cloud:
+    gateway:
+      server:
+        webflux:
+          httpclient:
+            connect-timeout: 30000
+            response-timeout: 300s
     nacos:
       config:
         #        server-addr: 10.51.201.16:8848
