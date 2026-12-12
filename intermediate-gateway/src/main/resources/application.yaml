@@ -1,0 +1,25 @@
+server:
+  port: ${SERVER_PORT:8989}
+
+spring:
+  application:
+    name: intermediate-gateway
+  profiles:
+    include: core
+  cloud:
+    nacos:
+      config:
+        #        server-addr: 10.51.201.16:8848
+        server-addr: 10.51.200.30:8848
+        file-extension: yaml
+        group: INTERMEDIATE_GROUP
+        namespace: INTERMEDIATE_GROUP
+        encode: UTF-8
+        prefix: ${spring.application.name}
+        enabled: true
+      discovery:
+        #        server-addr: 10.51.201.16:8848
+        server-addr: 10.51.200.30:8848
+        group: INTERMEDIATE_GROUP
+        namespace: INTERMEDIATE_GROUP
+        enabled: true

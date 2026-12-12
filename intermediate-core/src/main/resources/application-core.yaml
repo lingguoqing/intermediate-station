@@ -1,0 +1,17 @@
+spring:
+  config:
+    import: optional:nacos:${spring.application.name}.${spring.cloud.nacos.config.file-extension}
+  cloud:
+    sentinel:
+      log:
+        dir: ${user.dir}/logs/sentinel
+      eager: true
+
+mybatis-plus:
+  configuration:
+    jdbc-type-for-null: 'NULL'
+  global-config:
+    db-config:
+      logic-delete-field: is_delete
+      logic-delete-value: 1
+      logic-not-delete-value: 0
