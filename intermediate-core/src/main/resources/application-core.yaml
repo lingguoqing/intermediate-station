@@ -32,3 +32,16 @@ sa-token:
   token-style: random-128
   # 是否输出操作日志
   is-log: true
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
+
+api-doc:
+  version: 1.0.0
+  description: AI 中间站接口文档

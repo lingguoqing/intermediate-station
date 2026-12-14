@@ -26,6 +26,9 @@
         <spring.cloud.alibaba.version>2025.1.0.0</spring.cloud.alibaba.version>
         <core.version>0.0.1</core.version>
         <sa-token.version>1.46.0</sa-token.version>
+        <mybatis-plus.version>3.5.19</mybatis-plus.version>
+        <knife4j.version>5.0.0</knife4j.version>
+        <springdoc.version>3.3.0</springdoc.version>
     </properties>
 
     <repositories>

@@ -1,7 +1,5 @@
 server:
   port: ${SERVER_PORT:8989}
-  servlet:
-    context-path: /api
 
 spring:
   application:
@@ -17,19 +15,23 @@ spring:
             response-timeout: 300s
           enabled:
           routes:
-            - id: admin
-              uri: lb://admin
+            - id: intermediate-admin
+              uri: lb://intermediate-admin
               predicates:
-                - Path=/admin*/**
-            - id: ai
-              uri: lb://ai
+                - Path=/intermediate-admin/**
+              filters:
+                - StripPrefix=1
+            - id: intermediate-ai
+              uri: lb://intermediate-ai
               predicates:
-                - Path=/ai*/**
+                - Path=/intermediate-ai/**
+              filters:
+                - StripPrefix=1
 
     nacos:
       config:
         #        server-addr: 10.51.201.16:8848
-        server-addr: 127.0.0.1:8848
+        server-addr: 10.51.200.31:8848
         file-extension: yaml
         group: INTERMEDIATE_GROUP
         namespace: INTERMEDIATE_GROUP
@@ -38,7 +40,21 @@ spring:
         enabled: true
       discovery:
         #        server-addr: 10.51.201.16:8848
-        server-addr: 127.0.0.1:8848
+        server-addr: 10.51.200.31:8848
         group: INTERMEDIATE_GROUP
         namespace: INTERMEDIATE_GROUP
         enabled: true
+
+knife4j:
+  gateway:
+    enabled: true
+    tags-sorter: order
+    operations-sorter: order
+    strategy: discover
+    discover:
+      enabled: true
+      # 网关自身不参与聚合
+      excluded-services:
+        - intermediate-gateway
+      oas3:
+        url: /v3/api-docs
