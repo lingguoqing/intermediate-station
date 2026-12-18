@@ -32,6 +32,16 @@ sa-token:
   token-style: random-128
   # 是否输出操作日志
   is-log: true
+  # 无需登录即可放行的路径（SaReactorFilter 拦截器白名单）
+  exclude-paths:
+    - /doc.html
+    - /webjars/**
+    - /favicon.ico
+    - /v3/**
+    - /intermediate*/v3/**
+    - /**/auth/login
+    - /**/auth/logout
+    - /**/admin/health
 
 springdoc:
   api-docs:
@@ -45,3 +55,5 @@ springdoc:
 api-doc:
   version: 1.0.0
   description: AI 中间站接口文档
+
+

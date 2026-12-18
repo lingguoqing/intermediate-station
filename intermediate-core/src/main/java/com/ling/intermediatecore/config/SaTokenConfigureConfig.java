@@ -8,6 +8,7 @@ import cn.dev33.satoken.router.SaRouter;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.reactive.config.WebFluxConfigurer;
@@ -19,22 +20,22 @@ import org.springframework.web.reactive.config.WebFluxConfigurer;
  */
 @Slf4j
 @Configuration
+@EnableConfigurationProperties(SaTokenProperties.class)
 public class SaTokenConfigureConfig implements WebFluxConfigurer {
 
     @Bean
-    public SaReactorFilter getSaReactorFilter() {
+    public SaReactorFilter getSaReactorFilter(SaTokenProperties saTokenProperties) {
         return new SaReactorFilter()
                 .addInclude("/**")
-                .addExclude("/doc.html", "/v3/**", "/intermediate*/v3/**")
+                .addExclude(saTokenProperties.getExcludePaths().toArray(new String[0]))
                 .setAuth(obj -> {
-                    log.info("----- 请求path={}  提交token={}", SaHolder.getRequest().getRequestPath(), StpUtil.getTokenValue());
+                    log.info("请求path={}  提交token={}", SaHolder.getRequest().getRequestPath(), StpUtil.getTokenValue());
                     SaRouter.match("/**", r -> StpUtil.checkLogin());
                 })
                 .setError(e -> {
-                    log.info("---------- sa全局异常 {}", e.getMessage());
+                    log.info("sa全局异常 {}", e.getMessage());
                     return SaResult.error(e.getMessage());
-                })
-                ;
+                });
     }
 
     @Bean

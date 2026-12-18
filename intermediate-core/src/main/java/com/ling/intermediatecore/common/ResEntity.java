@@ -17,6 +17,7 @@ import java.time.LocalDateTime;
  */
 @Data
 public class ResEntity implements Serializable {
+
     @Serial
     private static final long serialVersionUID = -8262915293147582808L;
 
